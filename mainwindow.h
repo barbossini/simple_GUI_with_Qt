@@ -16,7 +16,18 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_pushButton_clicked();
+
+    void on_sendButton_clicked();
+
+    void on_getButton_clicked();
+
+    void on_progressBar_valueChanged(int value);
+
+    void on_sendTextEdit_selectionChanged();
+
+    void on_reportButton_clicked(bool checked);
+
+    void on_sendTextEdit_textChanged();
 
 private:
     Ui::MainWindow *ui;

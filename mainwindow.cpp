@@ -1,11 +1,14 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "QDebug"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    connect(ui->sendTextEdit,SIGNAL(textChanged()),this,SLOT(on_sendTextEdit_textChanged()));
 }
 
 MainWindow::~MainWindow()
@@ -13,8 +16,38 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_pushButton_clicked()
+void MainWindow::on_sendButton_clicked()
 {
-    QString name = ui->lineEdit->text();
-    ui->label->setText(QString("Nice to meet you %1!").arg(name));
+    qDebug() <<"data sent to the mcu";
 }
+
+
+void MainWindow::on_getButton_clicked()
+{
+    qDebug() <<"data received to the mcu";
+}
+
+
+void MainWindow::on_progressBar_valueChanged(int value)
+{
+    qDebug() <<"timer progressing";
+}
+
+
+void MainWindow::on_sendTextEdit_selectionChanged()
+{
+    qDebug() <<"selection have been changed";
+}
+
+
+void MainWindow::on_reportButton_clicked(bool checked)
+{
+    qDebug() <<"report generated";
+}
+
+// change the text in the "send" box to display the debug msg
+void MainWindow::on_sendTextEdit_textChanged()
+{
+    qDebug() <<"text changed (manually created)";
+}
+
