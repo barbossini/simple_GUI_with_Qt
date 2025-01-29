@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/Image">
+        <file>img/icons8-check-mark-button-48.png</file>
+        <file>img/icons8-cross-mark-button-48.png</file>
+        <file>img/icons8-white-square-button-48.png</file>
+    </qresource>
+</RCC>

@@ -70,5 +70,12 @@ The goal of this learning process is to design a graphical user interface (GUI) 
 5. **Online Tutorials:**
    - Qt Designer and PyQt5 tutorials on YouTube and various Python learning platforms (e.g., Real Python).
 
+6 - Image Resources Suggestions
+If you're looking for free high-quality icons:
+   - Flaticon https://www.flaticon.com/
+   - Icons8 https://icons8.com/
+   - Material Design Icons https://github.com/google/material-design-icons
+   - OpenClipart https://openclipart.org/
+
 ## Conclusion:
 By the end of this learning process, you will be able to design a user-friendly interface using PyQt5, implement serial communication to interact with an embedded system, and visualize data in real-time. This combination of skills will allow you to efficiently monitor and control your embedded systems from a Windows PC.

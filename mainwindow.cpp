@@ -51,3 +51,22 @@ void MainWindow::on_sendTextEdit_textChanged()
     qDebug() <<"text changed (manually created)";
 }
 
+void MainWindow::on_maintenance_checkBox_checkStateChanged(const Qt::CheckState &arg1)
+{
+    if(arg1 == Qt::Checked)
+        qDebug() << "maintenance executed when the report button will be pressed";
+
+    if(arg1 == Qt::Unchecked)
+        qDebug() << "maintenance option not selected";
+}
+
+
+void MainWindow::on_status_checkBox_checkStateChanged(const Qt::CheckState &arg1)
+{
+    if(arg1 == Qt::Checked)
+        qDebug() << "";
+
+    if(arg1 == Qt::Unchecked)
+        qDebug() << "";
+}
+

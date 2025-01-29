@@ -6,12 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>306</width>
-    <height>393</height>
+    <width>769</width>
+    <height>460</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
+  </property>
+  <property name="autoFillBackground">
+   <bool>false</bool>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(85, 85, 255);
@@ -63,8 +66,8 @@ background-color: rgb(255, 255, 255);</string>
    <widget class="QPushButton" name="reportButton">
     <property name="geometry">
      <rect>
-      <x>80</x>
-      <y>240</y>
+      <x>20</x>
+      <y>260</y>
       <width>141</width>
       <height>81</height>
      </rect>
@@ -93,17 +96,170 @@ QPushButton:pressed {
      <string>Generate report</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="getButton">
+   <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>30</x>
-      <y>110</y>
-      <width>61</width>
-      <height>61</height>
+      <x>190</x>
+      <y>230</y>
+      <width>225</width>
+      <height>158</height>
      </rect>
     </property>
-    <property name="styleSheet">
-     <string notr="true">QPushButton#getButton {
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <property name="sizeConstraint">
+      <enum>QLayout::SizeConstraint::SetMaximumSize</enum>
+     </property>
+     <item>
+      <widget class="QCheckBox" name="maintenance_checkBox">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="acceptDrops">
+        <bool>false</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QCheckBox
+{
+	font: 700 10pt &quot;Arial&quot;;
+}
+
+QCheckBox:indicator:checked
+{
+	image: url(:/Image/img/icons8-check-mark-button-48.png);
+}
+QCheckBox:indicator:unchecked
+{
+	image: url(:/Image/img/icons8-white-square-button-48.png);
+}</string>
+       </property>
+       <property name="text">
+        <string>maintenance</string>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>24</height>
+        </size>
+       </property>
+       <property name="checked">
+        <bool>false</bool>
+       </property>
+       <property name="tristate">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="XML_checkBox">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="acceptDrops">
+        <bool>false</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QCheckBox
+{
+	font: 700 10pt &quot;Arial&quot;;
+}
+
+QCheckBox:indicator:checked
+{
+	image: url(:/Image/img/icons8-check-mark-button-48.png);
+}
+QCheckBox:indicator:unchecked
+{
+	image: url(:/Image/img/icons8-white-square-button-48.png);
+}</string>
+       </property>
+       <property name="text">
+        <string>XML</string>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>24</height>
+        </size>
+       </property>
+       <property name="checked">
+        <bool>false</bool>
+       </property>
+       <property name="tristate">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="status_checkBox">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="acceptDrops">
+        <bool>false</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QCheckBox
+{
+	font: 700 10pt &quot;Arial&quot;;
+}
+
+QCheckBox:indicator:checked
+{
+	image: url(:/Image/img/icons8-check-mark-button-48.png);
+}
+QCheckBox:indicator:unchecked
+{
+	image: url(:/Image/img/icons8-cross-mark-button-48.png);
+}</string>
+       </property>
+       <property name="text">
+        <string>status</string>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>24</height>
+        </size>
+       </property>
+       <property name="checked">
+        <bool>false</bool>
+       </property>
+       <property name="tristate">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="formLayoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>30</y>
+      <width>81</width>
+      <height>131</height>
+     </rect>
+    </property>
+    <layout class="QFormLayout" name="formLayout">
+     <item row="0" column="1">
+      <widget class="QPushButton" name="getButton">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#getButton {
     border: none;
     color: rgb(255, 255, 255);
     background-color: rgb(0, 170, 255); /* Default background color */
@@ -121,25 +277,25 @@ QPushButton#getButton:pressed {
     border-radius: 40px; /* Keep increased border-radius when pressed */
 }
 </string>
-    </property>
-    <property name="text">
-     <string>Get</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="sendButton">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>30</y>
-      <width>61</width>
-      <height>61</height>
-     </rect>
-    </property>
-    <property name="autoFillBackground">
-     <bool>false</bool>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QPushButton#sendButton {
+       </property>
+       <property name="text">
+        <string>Get</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QPushButton" name="sendButton">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="autoFillBackground">
+        <bool>false</bool>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#sendButton {
     padding: 5px; /* Ensures content does not overflow */
     border: none;
     color: rgb(255, 255, 255);
@@ -161,10 +317,13 @@ QPushButton#sendButton:pressed {
     border-radius: 40px; /* Keep increased border-radius when pressed */
 }
 </string>
-    </property>
-    <property name="text">
-     <string>Send</string>
-    </property>
+       </property>
+       <property name="text">
+        <string>Send</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
@@ -172,7 +331,7 @@ QPushButton#sendButton:pressed {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>306</width>
+     <width>769</width>
      <height>22</height>
     </rect>
    </property>
@@ -201,5 +360,38 @@ QPushButton#sendButton:pressed {
  </widget>
  <layoutdefault spacing="6" margin="11"/>
  <resources/>
- <connections/>
+ <connections>
+  <connection>
+   <sender>maintenance_checkBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>XML_checkBox</receiver>
+   <slot>setChecked(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>261</x>
+     <y>283</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>262</x>
+     <y>312</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>maintenance_checkBox</sender>
+   <signal>toggled(bool)</signal>
+   <receiver>status_checkBox</receiver>
+   <slot>setChecked(bool)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>288</x>
+     <y>286</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>290</x>
+     <y>347</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
 </ui>

@@ -29,6 +29,10 @@ private slots:
 
     void on_sendTextEdit_textChanged();
 
+    void on_maintenance_checkBox_checkStateChanged(const Qt::CheckState &arg1);
+
+    void on_status_checkBox_checkStateChanged(const Qt::CheckState &arg1);
+
 private:
     Ui::MainWindow *ui;
 };
