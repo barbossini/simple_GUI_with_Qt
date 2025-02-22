@@ -325,6 +325,124 @@ QPushButton#sendButton:pressed {
      </item>
     </layout>
    </widget>
+   <widget class="QComboBox" name="comboBox_mods">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>20</y>
+      <width>69</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <item>
+     <property name="text">
+      <string>admin_operator</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>maintenance_operator</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>test_operator</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>user_operator</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QComboBox" name="comboBox_states">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>50</y>
+      <width>69</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <item>
+     <property name="text">
+      <string>fully_retracted</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>parking</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>deploying</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>rectrating</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>fully_deployed</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>tilting</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>fully_tilted</string>
+     </property>
+    </item>
+   </widget>
+   <widget class="QComboBox" name="comboBox_users">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>80</y>
+      <width>69</width>
+      <height>22</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>10</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <item>
+     <property name="text">
+      <string>abc</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>def</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>hij</string>
+     </property>
+    </item>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">

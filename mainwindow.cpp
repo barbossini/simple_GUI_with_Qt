@@ -70,3 +70,20 @@ void MainWindow::on_status_checkBox_checkStateChanged(const Qt::CheckState &arg1
         qDebug() << "";
 }
 
+
+void MainWindow::on_comboBox_mods_currentTextChanged(const QString &arg1)
+{
+    qDebug() << "currentTextChanged : " << arg1;
+}
+
+void MainWindow::on_comboBox_states_activated(int index)
+{
+        qDebug() << "activated : " << index;
+}
+
+
+void MainWindow::on_comboBox_users_textActivated(const QString &arg1)
+{
+      qDebug() << "textActivated : " << arg1;
+}
+
