@@ -61,6 +61,7 @@ The goal of this learning process is to design a graphical user interface (GUI) 
    
 3. **PySerial:**
    - Python library to facilitate serial communication between the computer and the embedded system.
+   https://www.youtube.com/watch?v=bkyhHt_gHmI&list=PLh0cogPqXcJNfpVO7pDQkMppS7Nj6XpTx&ab_channel=QtWithKetan
 
 4. **PyQt5 Documentation:**
    - Official Qt5 documentation: https://doc.qt.io/qt-5.15/index.html
