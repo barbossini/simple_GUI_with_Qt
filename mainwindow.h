@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QDebug>
 
 namespace Ui {
 class MainWindow;
@@ -15,7 +16,16 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-private slots:
+public slots:
+    // void on_PushButton1_clicked();
+
+    void on_PushButton2_clicked();
+
+    void on_quitButton_clicked();
+
+    void on_refreshButton_clicked();
+
+    void Layer1_Text();
 
 private:
     Ui::MainWindow *ui;
