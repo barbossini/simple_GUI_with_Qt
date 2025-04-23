@@ -38,7 +38,7 @@ void MainWindow::on_quitButton_clicked()
     qDebug() << "quit button pressed";
 }
 
-
+ 
 void MainWindow::on_refreshButton_clicked()
 {
     qDebug() << "refresh button pressed";
