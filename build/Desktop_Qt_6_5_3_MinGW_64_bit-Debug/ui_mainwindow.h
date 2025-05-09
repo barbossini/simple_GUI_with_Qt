@@ -14,7 +14,6 @@
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
-#include <QtWidgets/QMenuBar>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QToolBar>
@@ -33,18 +32,18 @@ public:
     QVBoxLayout *verticalLayout_3;
     QPushButton *refreshButton;
     QPushButton *quitButton;
-    TicTacToeWidget *widget_2;
-    QWidget *widget1;
+    TicTacToeWidget *tictactoewidget;
+    QWidget *layoutWidget1;
     QHBoxLayout *horizontalLayout;
     QVBoxLayout *verticalLayout_2;
     QPushButton *PushButton1;
-    QLabel *label1;
+    QLabel *player1Name;
     QVBoxLayout *verticalLayout;
     QPushButton *PushButton2;
-    QLabel *label2;
-    QMenuBar *menuBar;
+    QLabel *player2Name;
     QToolBar *mainToolBar;
     QStatusBar *statusBar;
+    QToolBar *toolBar;
 
     void setupUi(QMainWindow *MainWindow)
     {
@@ -74,13 +73,13 @@ public:
 
         verticalLayout_3->addWidget(quitButton);
 
-        widget_2 = new TicTacToeWidget(widget);
-        widget_2->setObjectName("widget_2");
-        widget_2->setGeometry(QRect(10, 0, 341, 291));
-        widget1 = new QWidget(widget);
-        widget1->setObjectName("widget1");
-        widget1->setGeometry(QRect(360, 100, 211, 51));
-        horizontalLayout = new QHBoxLayout(widget1);
+        tictactoewidget = new TicTacToeWidget(widget);
+        tictactoewidget->setObjectName("tictactoewidget");
+        tictactoewidget->setGeometry(QRect(10, 0, 341, 291));
+        layoutWidget1 = new QWidget(widget);
+        layoutWidget1->setObjectName("layoutWidget1");
+        layoutWidget1->setGeometry(QRect(360, 100, 211, 51));
+        horizontalLayout = new QHBoxLayout(layoutWidget1);
         horizontalLayout->setSpacing(6);
         horizontalLayout->setContentsMargins(11, 11, 11, 11);
         horizontalLayout->setObjectName("horizontalLayout");
@@ -88,15 +87,15 @@ public:
         verticalLayout_2 = new QVBoxLayout();
         verticalLayout_2->setSpacing(6);
         verticalLayout_2->setObjectName("verticalLayout_2");
-        PushButton1 = new QPushButton(widget1);
+        PushButton1 = new QPushButton(layoutWidget1);
         PushButton1->setObjectName("PushButton1");
 
         verticalLayout_2->addWidget(PushButton1);
 
-        label1 = new QLabel(widget1);
-        label1->setObjectName("label1");
+        player1Name = new QLabel(layoutWidget1);
+        player1Name->setObjectName("player1Name");
 
-        verticalLayout_2->addWidget(label1);
+        verticalLayout_2->addWidget(player1Name);
 
 
         horizontalLayout->addLayout(verticalLayout_2);
@@ -104,30 +103,29 @@ public:
         verticalLayout = new QVBoxLayout();
         verticalLayout->setSpacing(6);
         verticalLayout->setObjectName("verticalLayout");
-        PushButton2 = new QPushButton(widget1);
+        PushButton2 = new QPushButton(layoutWidget1);
         PushButton2->setObjectName("PushButton2");
 
         verticalLayout->addWidget(PushButton2);
 
-        label2 = new QLabel(widget1);
-        label2->setObjectName("label2");
+        player2Name = new QLabel(layoutWidget1);
+        player2Name->setObjectName("player2Name");
 
-        verticalLayout->addWidget(label2);
+        verticalLayout->addWidget(player2Name);
 
 
         horizontalLayout->addLayout(verticalLayout);
 
         MainWindow->setCentralWidget(centralWidget);
-        menuBar = new QMenuBar(MainWindow);
-        menuBar->setObjectName("menuBar");
-        menuBar->setGeometry(QRect(0, 0, 658, 22));
-        MainWindow->setMenuBar(menuBar);
         mainToolBar = new QToolBar(MainWindow);
         mainToolBar->setObjectName("mainToolBar");
         MainWindow->addToolBar(Qt::TopToolBarArea, mainToolBar);
         statusBar = new QStatusBar(MainWindow);
         statusBar->setObjectName("statusBar");
         MainWindow->setStatusBar(statusBar);
+        toolBar = new QToolBar(MainWindow);
+        toolBar->setObjectName("toolBar");
+        MainWindow->addToolBar(Qt::TopToolBarArea, toolBar);
 
         retranslateUi(MainWindow);
 
@@ -140,9 +138,10 @@ public:
         refreshButton->setText(QCoreApplication::translate("MainWindow", "refresh", nullptr));
         quitButton->setText(QCoreApplication::translate("MainWindow", "quit", nullptr));
         PushButton1->setText(QCoreApplication::translate("MainWindow", "Player1", nullptr));
-        label1->setText(QCoreApplication::translate("MainWindow", "Player 1 's Name", nullptr));
+        player1Name->setText(QCoreApplication::translate("MainWindow", "Player 1 's Name", nullptr));
         PushButton2->setText(QCoreApplication::translate("MainWindow", "Player2", nullptr));
-        label2->setText(QCoreApplication::translate("MainWindow", "Player 2 's Name", nullptr));
+        player2Name->setText(QCoreApplication::translate("MainWindow", "Player 2 's Name", nullptr));
+        toolBar->setWindowTitle(QCoreApplication::translate("MainWindow", "toolBar", nullptr));
     } // retranslateUi
 
 };
