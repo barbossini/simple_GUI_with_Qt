@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "QDebug"
+#include "QString"
+
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -8,7 +10,6 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
 
-    connect(ui->sendTextEdit,SIGNAL(textChanged()),this,SLOT(on_sendTextEdit_textChanged()));
 }
 
 MainWindow::~MainWindow()
@@ -19,12 +20,16 @@ MainWindow::~MainWindow()
 void MainWindow::on_sendButton_clicked()
 {
     qDebug() <<"data sent to the mcu";
+    ui->sendTextEdit->setPlainText(this->text);
+    // qDebug() << this->text ;
 }
 
 
 void MainWindow::on_getButton_clicked()
 {
-    qDebug() <<"data received to the mcu";
+    qDebug() << "data received to the mcu";
+    this->text = ui->getTextEdit->toPlainText();
+    qDebug() << this->text;
 }
 
 
@@ -45,11 +50,6 @@ void MainWindow::on_reportButton_clicked(bool checked)
     qDebug() <<"report generated";
 }
 
-// change the text in the "send" box to display the debug msg
-void MainWindow::on_sendTextEdit_textChanged()
-{
-    qDebug() <<"text changed (manually created)";
-}
 
 void MainWindow::on_maintenance_checkBox_checkStateChanged(const Qt::CheckState &arg1)
 {

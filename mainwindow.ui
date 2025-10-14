@@ -48,14 +48,14 @@ background-color: rgb(255, 255, 255);</string>
     </property>
     <layout class="QVBoxLayout" name="textVerticalLayout">
      <item>
-      <widget class="QTextEdit" name="sendTextEdit">
+      <widget class="QTextEdit" name="getTextEdit">
        <property name="styleSheet">
         <string notr="true">border-color: rgb(0, 0, 255);</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QTextBrowser" name="getBrowser">
+      <widget class="QTextEdit" name="sendTextEdit">
        <property name="styleSheet">
         <string notr="true">border-color: rgb(0, 0, 255);</string>
        </property>
@@ -442,6 +442,19 @@ QPushButton#sendButton:pressed {
       <string>hij</string>
      </property>
     </item>
+   </widget>
+   <widget class="QTextBrowser" name="getBrowser">
+    <property name="geometry">
+     <rect>
+      <x>510</x>
+      <y>20</y>
+      <width>191</width>
+      <height>161</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-color: rgb(0, 0, 255);</string>
+    </property>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">

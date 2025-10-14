@@ -27,8 +27,6 @@ private slots:
 
     void on_reportButton_clicked(bool checked);
 
-    void on_sendTextEdit_textChanged();
-
     void on_maintenance_checkBox_checkStateChanged(const Qt::CheckState &arg1);
 
     void on_status_checkBox_checkStateChanged(const Qt::CheckState &arg1);
@@ -41,6 +39,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
+    QString text = "defaulted";
 };
 
 #endif // MAINWINDOW_H
