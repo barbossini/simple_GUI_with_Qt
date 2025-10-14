@@ -33,6 +33,12 @@ private slots:
 
     void on_status_checkBox_checkStateChanged(const Qt::CheckState &arg1);
 
+    void on_comboBox_mods_currentTextChanged(const QString &arg1);
+
+    void on_comboBox_states_activated(int index);
+
+    void on_comboBox_users_textActivated(const QString &arg1);
+
 private:
     Ui::MainWindow *ui;
 };
