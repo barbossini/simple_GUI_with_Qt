@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>769</width>
-    <height>460</height>
+    <width>814</width>
+    <height>470</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -24,8 +24,8 @@ background-color: rgb(255, 255, 255);</string>
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
      <rect>
-      <x>40</x>
-      <y>190</y>
+      <x>0</x>
+      <y>280</y>
       <width>191</width>
       <height>23</height>
      </rect>
@@ -37,37 +37,11 @@ background-color: rgb(255, 255, 255);</string>
      <number>24</number>
     </property>
    </widget>
-   <widget class="QWidget" name="verticalLayoutWidget_2">
-    <property name="geometry">
-     <rect>
-      <x>180</x>
-      <y>20</y>
-      <width>111</width>
-      <height>150</height>
-     </rect>
-    </property>
-    <layout class="QVBoxLayout" name="textVerticalLayout">
-     <item>
-      <widget class="QTextEdit" name="getTextEdit">
-       <property name="styleSheet">
-        <string notr="true">border-color: rgb(0, 0, 255);</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QTextEdit" name="sendTextEdit">
-       <property name="styleSheet">
-        <string notr="true">border-color: rgb(0, 0, 255);</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </widget>
    <widget class="QPushButton" name="reportButton">
     <property name="geometry">
      <rect>
-      <x>20</x>
-      <y>260</y>
+      <x>10</x>
+      <y>320</y>
       <width>141</width>
       <height>81</height>
      </rect>
@@ -99,18 +73,18 @@ QPushButton:pressed {
    <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>190</x>
-      <y>230</y>
-      <width>225</width>
-      <height>158</height>
+      <x>230</x>
+      <y>340</y>
+      <width>323</width>
+      <height>50</height>
      </rect>
     </property>
-    <layout class="QVBoxLayout" name="verticalLayout">
+    <layout class="QHBoxLayout" name="horizontalLayout">
      <property name="sizeConstraint">
       <enum>QLayout::SizeConstraint::SetMaximumSize</enum>
      </property>
      <item>
-      <widget class="QCheckBox" name="maintenance_checkBox">
+      <widget class="QCheckBox" name="status_checkBox">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
@@ -132,11 +106,11 @@ QCheckBox:indicator:checked
 }
 QCheckBox:indicator:unchecked
 {
-	image: url(:/Image/img/icons8-white-square-button-48.png);
+	image: url(:/Image/img/icons8-cross-mark-button-48.png);
 }</string>
        </property>
        <property name="text">
-        <string>maintenance</string>
+        <string>status</string>
        </property>
        <property name="iconSize">
         <size>
@@ -196,7 +170,7 @@ QCheckBox:indicator:unchecked
       </widget>
      </item>
      <item>
-      <widget class="QCheckBox" name="status_checkBox">
+      <widget class="QCheckBox" name="maintenance_checkBox">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>0</horstretch>
@@ -218,11 +192,11 @@ QCheckBox:indicator:checked
 }
 QCheckBox:indicator:unchecked
 {
-	image: url(:/Image/img/icons8-cross-mark-button-48.png);
+	image: url(:/Image/img/icons8-white-square-button-48.png);
 }</string>
        </property>
        <property name="text">
-        <string>status</string>
+        <string>maintenance</string>
        </property>
        <property name="iconSize">
         <size>
@@ -243,8 +217,8 @@ QCheckBox:indicator:unchecked
    <widget class="QWidget" name="formLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>40</x>
-      <y>30</y>
+      <x>20</x>
+      <y>60</y>
       <width>81</width>
       <height>131</height>
      </rect>
@@ -325,136 +299,166 @@ QPushButton#sendButton:pressed {
      </item>
     </layout>
    </widget>
-   <widget class="QComboBox" name="comboBox_mods">
-    <property name="geometry">
-     <rect>
-      <x>320</x>
-      <y>20</y>
-      <width>69</width>
-      <height>22</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <item>
-     <property name="text">
-      <string>admin_operator</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>maintenance_operator</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>test_operator</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>user_operator</string>
-     </property>
-    </item>
-   </widget>
-   <widget class="QComboBox" name="comboBox_states">
-    <property name="geometry">
-     <rect>
-      <x>320</x>
-      <y>50</y>
-      <width>69</width>
-      <height>22</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <item>
-     <property name="text">
-      <string>fully_retracted</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>parking</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>deploying</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>rectrating</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>fully_deployed</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>tilting</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>fully_tilted</string>
-     </property>
-    </item>
-   </widget>
-   <widget class="QComboBox" name="comboBox_users">
-    <property name="geometry">
-     <rect>
-      <x>320</x>
-      <y>80</y>
-      <width>69</width>
-      <height>22</height>
-     </rect>
-    </property>
-    <property name="font">
-     <font>
-      <pointsize>10</pointsize>
-      <bold>true</bold>
-     </font>
-    </property>
-    <item>
-     <property name="text">
-      <string>abc</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>def</string>
-     </property>
-    </item>
-    <item>
-     <property name="text">
-      <string>hij</string>
-     </property>
-    </item>
-   </widget>
    <widget class="QTextBrowser" name="getBrowser">
     <property name="geometry">
      <rect>
-      <x>510</x>
+      <x>600</x>
       <y>20</y>
       <width>191</width>
-      <height>161</height>
+      <height>381</height>
      </rect>
     </property>
     <property name="styleSheet">
      <string notr="true">border-color: rgb(0, 0, 255);</string>
     </property>
+   </widget>
+   <widget class="QWidget" name="">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>50</y>
+      <width>431</width>
+      <height>152</height>
+     </rect>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QComboBox" name="comboBox_states">
+         <property name="font">
+          <font>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QComboBox
+{
+background-color:white;
+}
+
+QComboBox:down-arrow
+{
+	background-color: white;
+	image: url(:/Image/img/icons8-down-arrow-64.png);
+	width :50px;
+	height:50px;
+}</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>fully_retracted</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>parking</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>deploying</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>rectrating</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>fully_deployed</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>tilting</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>fully_tilted</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_mods">
+         <property name="font">
+          <font>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <item>
+          <property name="text">
+           <string>admin_operator</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>maintenance_operator</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>test_operator</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>user_operator</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBox_users">
+         <property name="font">
+          <font>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <item>
+          <property name="text">
+           <string>abc</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>def</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>hij</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QTextEdit" name="getTextEdit">
+         <property name="styleSheet">
+          <string notr="true">border-color: rgb(0, 0, 255);</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTextEdit" name="sendTextEdit">
+         <property name="styleSheet">
+          <string notr="true">border-color: rgb(0, 0, 255);</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
@@ -462,7 +466,7 @@ QPushButton#sendButton:pressed {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>769</width>
+     <width>814</width>
      <height>22</height>
     </rect>
    </property>
@@ -499,12 +503,12 @@ QPushButton#sendButton:pressed {
    <slot>setChecked(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>261</x>
-     <y>283</y>
+     <x>486</x>
+     <y>422</y>
     </hint>
     <hint type="destinationlabel">
-     <x>262</x>
-     <y>312</y>
+     <x>399</x>
+     <y>422</y>
     </hint>
    </hints>
   </connection>
@@ -515,12 +519,12 @@ QPushButton#sendButton:pressed {
    <slot>setChecked(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>288</x>
-     <y>286</y>
+     <x>513</x>
+     <y>422</y>
     </hint>
     <hint type="destinationlabel">
-     <x>290</x>
-     <y>347</y>
+     <x>320</x>
+     <y>422</y>
     </hint>
    </hints>
   </connection>

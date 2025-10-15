@@ -41,3 +41,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     CheckBoxImage.qrc
+
+DISTFILES += \
+    img/icons8-down-arrow-64.png \
+    img/icons8-up-arrow-64.png

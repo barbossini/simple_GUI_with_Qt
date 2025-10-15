@@ -15,6 +15,7 @@
 #include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QFormLayout>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
@@ -35,24 +36,26 @@ public:
     QAction *actioninfo;
     QWidget *centralWidget;
     QProgressBar *progressBar;
-    QWidget *verticalLayoutWidget_2;
-    QVBoxLayout *textVerticalLayout;
-    QTextEdit *getTextEdit;
-    QTextEdit *sendTextEdit;
     QPushButton *reportButton;
     QWidget *verticalLayoutWidget;
-    QVBoxLayout *verticalLayout;
-    QCheckBox *maintenance_checkBox;
-    QCheckBox *XML_checkBox;
+    QHBoxLayout *horizontalLayout;
     QCheckBox *status_checkBox;
+    QCheckBox *XML_checkBox;
+    QCheckBox *maintenance_checkBox;
     QWidget *formLayoutWidget;
     QFormLayout *formLayout;
     QPushButton *getButton;
     QPushButton *sendButton;
-    QComboBox *comboBox_mods;
-    QComboBox *comboBox_states;
-    QComboBox *comboBox_users;
     QTextBrowser *getBrowser;
+    QWidget *widget;
+    QHBoxLayout *horizontalLayout_2;
+    QVBoxLayout *verticalLayout;
+    QComboBox *comboBox_states;
+    QComboBox *comboBox_mods;
+    QComboBox *comboBox_users;
+    QVBoxLayout *verticalLayout_2;
+    QTextEdit *getTextEdit;
+    QTextEdit *sendTextEdit;
     QMenuBar *menuBar;
     QMenu *menuAbout;
     QToolBar *mainToolBar;
@@ -62,7 +65,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(769, 460);
+        MainWindow->resize(814, 470);
         MainWindow->setAutoFillBackground(false);
         MainWindow->setStyleSheet(QString::fromUtf8("background-color: rgb(85, 85, 255);\n"
 "background-color: rgb(255, 255, 255);"));
@@ -72,32 +75,12 @@ public:
         centralWidget->setObjectName("centralWidget");
         progressBar = new QProgressBar(centralWidget);
         progressBar->setObjectName("progressBar");
-        progressBar->setGeometry(QRect(40, 190, 191, 23));
+        progressBar->setGeometry(QRect(0, 280, 191, 23));
         progressBar->setStyleSheet(QString::fromUtf8("background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 rgba(0, 0, 0, 255), stop:1 rgba(255, 255, 255, 255));"));
         progressBar->setValue(24);
-        verticalLayoutWidget_2 = new QWidget(centralWidget);
-        verticalLayoutWidget_2->setObjectName("verticalLayoutWidget_2");
-        verticalLayoutWidget_2->setGeometry(QRect(180, 20, 111, 150));
-        textVerticalLayout = new QVBoxLayout(verticalLayoutWidget_2);
-        textVerticalLayout->setSpacing(6);
-        textVerticalLayout->setContentsMargins(11, 11, 11, 11);
-        textVerticalLayout->setObjectName("textVerticalLayout");
-        textVerticalLayout->setContentsMargins(0, 0, 0, 0);
-        getTextEdit = new QTextEdit(verticalLayoutWidget_2);
-        getTextEdit->setObjectName("getTextEdit");
-        getTextEdit->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
-
-        textVerticalLayout->addWidget(getTextEdit);
-
-        sendTextEdit = new QTextEdit(verticalLayoutWidget_2);
-        sendTextEdit->setObjectName("sendTextEdit");
-        sendTextEdit->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
-
-        textVerticalLayout->addWidget(sendTextEdit);
-
         reportButton = new QPushButton(centralWidget);
         reportButton->setObjectName("reportButton");
-        reportButton->setGeometry(QRect(20, 260, 141, 81));
+        reportButton->setGeometry(QRect(10, 320, 141, 81));
         reportButton->setStyleSheet(QString::fromUtf8("QPushButton {\n"
 "    border: none;\n"
 "    color: rgb(255, 255, 255);\n"
@@ -118,22 +101,22 @@ public:
 ""));
         verticalLayoutWidget = new QWidget(centralWidget);
         verticalLayoutWidget->setObjectName("verticalLayoutWidget");
-        verticalLayoutWidget->setGeometry(QRect(190, 230, 225, 158));
-        verticalLayout = new QVBoxLayout(verticalLayoutWidget);
-        verticalLayout->setSpacing(6);
-        verticalLayout->setContentsMargins(11, 11, 11, 11);
-        verticalLayout->setObjectName("verticalLayout");
-        verticalLayout->setSizeConstraint(QLayout::SizeConstraint::SetMaximumSize);
-        verticalLayout->setContentsMargins(0, 0, 0, 0);
-        maintenance_checkBox = new QCheckBox(verticalLayoutWidget);
-        maintenance_checkBox->setObjectName("maintenance_checkBox");
+        verticalLayoutWidget->setGeometry(QRect(230, 340, 323, 50));
+        horizontalLayout = new QHBoxLayout(verticalLayoutWidget);
+        horizontalLayout->setSpacing(6);
+        horizontalLayout->setContentsMargins(11, 11, 11, 11);
+        horizontalLayout->setObjectName("horizontalLayout");
+        horizontalLayout->setSizeConstraint(QLayout::SizeConstraint::SetMaximumSize);
+        horizontalLayout->setContentsMargins(0, 0, 0, 0);
+        status_checkBox = new QCheckBox(verticalLayoutWidget);
+        status_checkBox->setObjectName("status_checkBox");
         QSizePolicy sizePolicy(QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Expanding);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
-        sizePolicy.setHeightForWidth(maintenance_checkBox->sizePolicy().hasHeightForWidth());
-        maintenance_checkBox->setSizePolicy(sizePolicy);
-        maintenance_checkBox->setAcceptDrops(false);
-        maintenance_checkBox->setStyleSheet(QString::fromUtf8("QCheckBox\n"
+        sizePolicy.setHeightForWidth(status_checkBox->sizePolicy().hasHeightForWidth());
+        status_checkBox->setSizePolicy(sizePolicy);
+        status_checkBox->setAcceptDrops(false);
+        status_checkBox->setStyleSheet(QString::fromUtf8("QCheckBox\n"
 "{\n"
 "	font: 700 10pt \"Arial\";\n"
 "}\n"
@@ -144,13 +127,13 @@ public:
 "}\n"
 "QCheckBox:indicator:unchecked\n"
 "{\n"
-"	image: url(:/Image/img/icons8-white-square-button-48.png);\n"
+"	image: url(:/Image/img/icons8-cross-mark-button-48.png);\n"
 "}"));
-        maintenance_checkBox->setIconSize(QSize(24, 24));
-        maintenance_checkBox->setChecked(false);
-        maintenance_checkBox->setTristate(false);
+        status_checkBox->setIconSize(QSize(24, 24));
+        status_checkBox->setChecked(false);
+        status_checkBox->setTristate(false);
 
-        verticalLayout->addWidget(maintenance_checkBox);
+        horizontalLayout->addWidget(status_checkBox);
 
         XML_checkBox = new QCheckBox(verticalLayoutWidget);
         XML_checkBox->setObjectName("XML_checkBox");
@@ -174,14 +157,14 @@ public:
         XML_checkBox->setChecked(false);
         XML_checkBox->setTristate(false);
 
-        verticalLayout->addWidget(XML_checkBox);
+        horizontalLayout->addWidget(XML_checkBox);
 
-        status_checkBox = new QCheckBox(verticalLayoutWidget);
-        status_checkBox->setObjectName("status_checkBox");
-        sizePolicy.setHeightForWidth(status_checkBox->sizePolicy().hasHeightForWidth());
-        status_checkBox->setSizePolicy(sizePolicy);
-        status_checkBox->setAcceptDrops(false);
-        status_checkBox->setStyleSheet(QString::fromUtf8("QCheckBox\n"
+        maintenance_checkBox = new QCheckBox(verticalLayoutWidget);
+        maintenance_checkBox->setObjectName("maintenance_checkBox");
+        sizePolicy.setHeightForWidth(maintenance_checkBox->sizePolicy().hasHeightForWidth());
+        maintenance_checkBox->setSizePolicy(sizePolicy);
+        maintenance_checkBox->setAcceptDrops(false);
+        maintenance_checkBox->setStyleSheet(QString::fromUtf8("QCheckBox\n"
 "{\n"
 "	font: 700 10pt \"Arial\";\n"
 "}\n"
@@ -192,17 +175,17 @@ public:
 "}\n"
 "QCheckBox:indicator:unchecked\n"
 "{\n"
-"	image: url(:/Image/img/icons8-cross-mark-button-48.png);\n"
+"	image: url(:/Image/img/icons8-white-square-button-48.png);\n"
 "}"));
-        status_checkBox->setIconSize(QSize(24, 24));
-        status_checkBox->setChecked(false);
-        status_checkBox->setTristate(false);
+        maintenance_checkBox->setIconSize(QSize(24, 24));
+        maintenance_checkBox->setChecked(false);
+        maintenance_checkBox->setTristate(false);
 
-        verticalLayout->addWidget(status_checkBox);
+        horizontalLayout->addWidget(maintenance_checkBox);
 
         formLayoutWidget = new QWidget(centralWidget);
         formLayoutWidget->setObjectName("formLayoutWidget");
-        formLayoutWidget->setGeometry(QRect(40, 30, 81, 131));
+        formLayoutWidget->setGeometry(QRect(20, 60, 81, 131));
         formLayout = new QFormLayout(formLayoutWidget);
         formLayout->setSpacing(6);
         formLayout->setContentsMargins(11, 11, 11, 11);
@@ -263,18 +246,22 @@ public:
 
         formLayout->setWidget(1, QFormLayout::FieldRole, sendButton);
 
-        comboBox_mods = new QComboBox(centralWidget);
-        comboBox_mods->addItem(QString());
-        comboBox_mods->addItem(QString());
-        comboBox_mods->addItem(QString());
-        comboBox_mods->addItem(QString());
-        comboBox_mods->setObjectName("comboBox_mods");
-        comboBox_mods->setGeometry(QRect(320, 20, 69, 22));
-        QFont font;
-        font.setPointSize(10);
-        font.setBold(true);
-        comboBox_mods->setFont(font);
-        comboBox_states = new QComboBox(centralWidget);
+        getBrowser = new QTextBrowser(centralWidget);
+        getBrowser->setObjectName("getBrowser");
+        getBrowser->setGeometry(QRect(600, 20, 191, 381));
+        getBrowser->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
+        widget = new QWidget(centralWidget);
+        widget->setObjectName("widget");
+        widget->setGeometry(QRect(130, 50, 431, 152));
+        horizontalLayout_2 = new QHBoxLayout(widget);
+        horizontalLayout_2->setSpacing(6);
+        horizontalLayout_2->setContentsMargins(11, 11, 11, 11);
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        horizontalLayout_2->setContentsMargins(0, 0, 0, 0);
+        verticalLayout = new QVBoxLayout();
+        verticalLayout->setSpacing(6);
+        verticalLayout->setObjectName("verticalLayout");
+        comboBox_states = new QComboBox(widget);
         comboBox_states->addItem(QString());
         comboBox_states->addItem(QString());
         comboBox_states->addItem(QString());
@@ -283,23 +270,69 @@ public:
         comboBox_states->addItem(QString());
         comboBox_states->addItem(QString());
         comboBox_states->setObjectName("comboBox_states");
-        comboBox_states->setGeometry(QRect(320, 50, 69, 22));
+        QFont font;
+        font.setPointSize(10);
+        font.setBold(true);
         comboBox_states->setFont(font);
-        comboBox_users = new QComboBox(centralWidget);
+        comboBox_states->setStyleSheet(QString::fromUtf8("QComboBox\n"
+"{\n"
+"background-color:white;\n"
+"}\n"
+"\n"
+"QComboBox:down-arrow\n"
+"{\n"
+"	background-color: white;\n"
+"	image: url(:/Image/img/icons8-down-arrow-64.png);\n"
+"	width :50px;\n"
+"	height:50px;\n"
+"}"));
+
+        verticalLayout->addWidget(comboBox_states);
+
+        comboBox_mods = new QComboBox(widget);
+        comboBox_mods->addItem(QString());
+        comboBox_mods->addItem(QString());
+        comboBox_mods->addItem(QString());
+        comboBox_mods->addItem(QString());
+        comboBox_mods->setObjectName("comboBox_mods");
+        comboBox_mods->setFont(font);
+
+        verticalLayout->addWidget(comboBox_mods);
+
+        comboBox_users = new QComboBox(widget);
         comboBox_users->addItem(QString());
         comboBox_users->addItem(QString());
         comboBox_users->addItem(QString());
         comboBox_users->setObjectName("comboBox_users");
-        comboBox_users->setGeometry(QRect(320, 80, 69, 22));
         comboBox_users->setFont(font);
-        getBrowser = new QTextBrowser(centralWidget);
-        getBrowser->setObjectName("getBrowser");
-        getBrowser->setGeometry(QRect(510, 20, 191, 161));
-        getBrowser->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
+
+        verticalLayout->addWidget(comboBox_users);
+
+
+        horizontalLayout_2->addLayout(verticalLayout);
+
+        verticalLayout_2 = new QVBoxLayout();
+        verticalLayout_2->setSpacing(6);
+        verticalLayout_2->setObjectName("verticalLayout_2");
+        getTextEdit = new QTextEdit(widget);
+        getTextEdit->setObjectName("getTextEdit");
+        getTextEdit->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
+
+        verticalLayout_2->addWidget(getTextEdit);
+
+        sendTextEdit = new QTextEdit(widget);
+        sendTextEdit->setObjectName("sendTextEdit");
+        sendTextEdit->setStyleSheet(QString::fromUtf8("border-color: rgb(0, 0, 255);"));
+
+        verticalLayout_2->addWidget(sendTextEdit);
+
+
+        horizontalLayout_2->addLayout(verticalLayout_2);
+
         MainWindow->setCentralWidget(centralWidget);
         menuBar = new QMenuBar(MainWindow);
         menuBar->setObjectName("menuBar");
-        menuBar->setGeometry(QRect(0, 0, 769, 22));
+        menuBar->setGeometry(QRect(0, 0, 814, 22));
         menuAbout = new QMenu(menuBar);
         menuAbout->setObjectName("menuAbout");
         MainWindow->setMenuBar(menuBar);
@@ -325,16 +358,11 @@ public:
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         actioninfo->setText(QCoreApplication::translate("MainWindow", "info", nullptr));
         reportButton->setText(QCoreApplication::translate("MainWindow", "Generate report", nullptr));
-        maintenance_checkBox->setText(QCoreApplication::translate("MainWindow", "maintenance", nullptr));
-        XML_checkBox->setText(QCoreApplication::translate("MainWindow", "XML", nullptr));
         status_checkBox->setText(QCoreApplication::translate("MainWindow", "status", nullptr));
+        XML_checkBox->setText(QCoreApplication::translate("MainWindow", "XML", nullptr));
+        maintenance_checkBox->setText(QCoreApplication::translate("MainWindow", "maintenance", nullptr));
         getButton->setText(QCoreApplication::translate("MainWindow", "Get", nullptr));
         sendButton->setText(QCoreApplication::translate("MainWindow", "Send", nullptr));
-        comboBox_mods->setItemText(0, QCoreApplication::translate("MainWindow", "admin_operator", nullptr));
-        comboBox_mods->setItemText(1, QCoreApplication::translate("MainWindow", "maintenance_operator", nullptr));
-        comboBox_mods->setItemText(2, QCoreApplication::translate("MainWindow", "test_operator", nullptr));
-        comboBox_mods->setItemText(3, QCoreApplication::translate("MainWindow", "user_operator", nullptr));
-
         comboBox_states->setItemText(0, QCoreApplication::translate("MainWindow", "fully_retracted", nullptr));
         comboBox_states->setItemText(1, QCoreApplication::translate("MainWindow", "parking", nullptr));
         comboBox_states->setItemText(2, QCoreApplication::translate("MainWindow", "deploying", nullptr));
@@ -342,6 +370,11 @@ public:
         comboBox_states->setItemText(4, QCoreApplication::translate("MainWindow", "fully_deployed", nullptr));
         comboBox_states->setItemText(5, QCoreApplication::translate("MainWindow", "tilting", nullptr));
         comboBox_states->setItemText(6, QCoreApplication::translate("MainWindow", "fully_tilted", nullptr));
+
+        comboBox_mods->setItemText(0, QCoreApplication::translate("MainWindow", "admin_operator", nullptr));
+        comboBox_mods->setItemText(1, QCoreApplication::translate("MainWindow", "maintenance_operator", nullptr));
+        comboBox_mods->setItemText(2, QCoreApplication::translate("MainWindow", "test_operator", nullptr));
+        comboBox_mods->setItemText(3, QCoreApplication::translate("MainWindow", "user_operator", nullptr));
 
         comboBox_users->setItemText(0, QCoreApplication::translate("MainWindow", "abc", nullptr));
         comboBox_users->setItemText(1, QCoreApplication::translate("MainWindow", "def", nullptr));
