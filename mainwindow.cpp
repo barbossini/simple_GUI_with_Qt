@@ -19,17 +19,34 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_sendButton_clicked()
 {
-    qDebug() <<"data sent to the mcu";
-    ui->sendTextEdit->setPlainText(this->text);
-    // qDebug() << this->text ;
+    if(this->text_with_QTextEdit != "")
+    {
+        // qDebug() << "data sent to the mcu";
+        ui->sendTextEdit->setPlainText(this->text_with_QTextEdit);
+        // qDebug() << this->text_with_QTextEdit ;
+    }
+    if(this->text_with_QLineEdit != "")
+    {
+        // qDebug() << "Data lineText processed";
+        ui->sendLineEdit->setText(this->text_with_QLineEdit);
+    }
 }
 
 
 void MainWindow::on_getButton_clicked()
 {
-    qDebug() << "data received to the mcu";
-    this->text = ui->getTextEdit->toPlainText();
-    qDebug() << this->text;
+    this->text_with_QTextEdit = ui->getTextEdit->toPlainText();
+    this->text_with_QLineEdit = ui->getLineEdit->text();
+    if(this->text_with_QTextEdit != "")
+    {
+        qDebug() << "data received to the mcu";
+        qDebug() << this->text_with_QTextEdit;
+    }
+    if(this->text_with_QLineEdit != "")
+    {
+        qDebug() << "data received to the mcu";
+        qDebug() << this->text_with_QLineEdit;
+    }
 }
 
 

@@ -16,6 +16,7 @@
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QFormLayout>
 #include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLineEdit>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
@@ -56,6 +57,10 @@ public:
     QVBoxLayout *verticalLayout_2;
     QTextEdit *getTextEdit;
     QTextEdit *sendTextEdit;
+    QWidget *widget1;
+    QVBoxLayout *verticalLayout_3;
+    QLineEdit *getLineEdit;
+    QLineEdit *sendLineEdit;
     QMenuBar *menuBar;
     QMenu *menuAbout;
     QToolBar *mainToolBar;
@@ -65,7 +70,7 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(814, 470);
+        MainWindow->resize(803, 676);
         MainWindow->setAutoFillBackground(false);
         MainWindow->setStyleSheet(QString::fromUtf8("background-color: rgb(85, 85, 255);\n"
 "background-color: rgb(255, 255, 255);"));
@@ -329,10 +334,29 @@ public:
 
         horizontalLayout_2->addLayout(verticalLayout_2);
 
+        widget1 = new QWidget(centralWidget);
+        widget1->setObjectName("widget1");
+        widget1->setGeometry(QRect(300, 230, 261, 91));
+        verticalLayout_3 = new QVBoxLayout(widget1);
+        verticalLayout_3->setSpacing(6);
+        verticalLayout_3->setContentsMargins(11, 11, 11, 11);
+        verticalLayout_3->setObjectName("verticalLayout_3");
+        verticalLayout_3->setContentsMargins(0, 0, 0, 0);
+        getLineEdit = new QLineEdit(widget1);
+        getLineEdit->setObjectName("getLineEdit");
+        getLineEdit->setAutoFillBackground(true);
+
+        verticalLayout_3->addWidget(getLineEdit);
+
+        sendLineEdit = new QLineEdit(widget1);
+        sendLineEdit->setObjectName("sendLineEdit");
+
+        verticalLayout_3->addWidget(sendLineEdit);
+
         MainWindow->setCentralWidget(centralWidget);
         menuBar = new QMenuBar(MainWindow);
         menuBar->setObjectName("menuBar");
-        menuBar->setGeometry(QRect(0, 0, 814, 22));
+        menuBar->setGeometry(QRect(0, 0, 803, 22));
         menuAbout = new QMenu(menuBar);
         menuAbout->setObjectName("menuAbout");
         MainWindow->setMenuBar(menuBar);
@@ -342,6 +366,19 @@ public:
         statusBar = new QStatusBar(MainWindow);
         statusBar->setObjectName("statusBar");
         MainWindow->setStatusBar(statusBar);
+        QWidget::setTabOrder(sendTextEdit, reportButton);
+        QWidget::setTabOrder(reportButton, maintenance_checkBox);
+        QWidget::setTabOrder(maintenance_checkBox, XML_checkBox);
+        QWidget::setTabOrder(XML_checkBox, status_checkBox);
+        QWidget::setTabOrder(status_checkBox, getButton);
+        QWidget::setTabOrder(getButton, sendButton);
+        QWidget::setTabOrder(sendButton, comboBox_mods);
+        QWidget::setTabOrder(comboBox_mods, comboBox_states);
+        QWidget::setTabOrder(comboBox_states, comboBox_users);
+        QWidget::setTabOrder(comboBox_users, getBrowser);
+        QWidget::setTabOrder(getBrowser, getTextEdit);
+        QWidget::setTabOrder(getTextEdit, getLineEdit);
+        QWidget::setTabOrder(getLineEdit, sendLineEdit);
 
         menuBar->addAction(menuAbout->menuAction());
         menuAbout->addAction(actioninfo);

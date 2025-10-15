@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>814</width>
-    <height>470</height>
+    <width>803</width>
+    <height>676</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -460,13 +460,35 @@ QComboBox:down-arrow
      </item>
     </layout>
    </widget>
+   <widget class="QWidget" name="">
+    <property name="geometry">
+     <rect>
+      <x>300</x>
+      <y>230</y>
+      <width>261</width>
+      <height>91</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_3">
+     <item>
+      <widget class="QLineEdit" name="getLineEdit">
+       <property name="autoFillBackground">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="sendLineEdit"/>
+     </item>
+    </layout>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>814</width>
+     <width>803</width>
      <height>22</height>
     </rect>
    </property>
@@ -494,6 +516,22 @@ QComboBox:down-arrow
   </action>
  </widget>
  <layoutdefault spacing="6" margin="11"/>
+ <tabstops>
+  <tabstop>sendTextEdit</tabstop>
+  <tabstop>reportButton</tabstop>
+  <tabstop>maintenance_checkBox</tabstop>
+  <tabstop>XML_checkBox</tabstop>
+  <tabstop>status_checkBox</tabstop>
+  <tabstop>getButton</tabstop>
+  <tabstop>sendButton</tabstop>
+  <tabstop>comboBox_mods</tabstop>
+  <tabstop>comboBox_states</tabstop>
+  <tabstop>comboBox_users</tabstop>
+  <tabstop>getBrowser</tabstop>
+  <tabstop>getTextEdit</tabstop>
+  <tabstop>getLineEdit</tabstop>
+  <tabstop>sendLineEdit</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>

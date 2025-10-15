@@ -39,7 +39,8 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    QString text = "defaulted";
+    QString text_with_QTextEdit = "";
+    QString text_with_QLineEdit = "";
 };
 
 #endif // MAINWINDOW_H
